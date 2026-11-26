@@ -1,0 +1,81 @@
+Document: Microservice for Coreference Resolution
+1. Purpose of the Microservice
+
+The microservice is designed to handle coreference resolution for text input. Coreference resolution is the process of identifying expressions in text that refer to the same entity, such as pronouns (“he”, “she”, “it”) or repeated mentions of names and objects.
+
+For example:
+
+Input: “Tom ate an apple. He ate it yesterday.”
+Output (after resolution): “Tom ate an apple. Tom ate an apple yesterday.”
+
+In our system, the microservice is specifically configured to replace only pronouns with their corresponding antecedents, simplifying downstream processing while avoiding grammatical errors or complex rewriting.
+
+2. Why a Microservice Is Necessary
+
+Our main project runs on Python 3.14, but many modern NLP libraries capable of high-quality coreference resolution, such as fastcoref or advanced versions of Stanza, are not yet compatible with Python 3.14.
+
+Key reasons for using a microservice:
+
+Version Isolation
+The microservice runs in a separate Python environment (e.g., Python 3.11), ensuring full compatibility with NLP libraries without impacting the main project environment.
+Decoupling
+The coreference logic is isolated from the main application. This makes it easier to maintain, update, or replace the NLP library in the future without touching the main codebase.
+Cross-version Communication
+The main application communicates with the microservice over a standard interface (HTTP API), meaning it doesn’t need to share the Python version or libraries.
+Scalability and Portability
+The microservice can be deployed independently, containerized (e.g., via Docker), or scaled to handle multiple requests, making it suitable for larger applications or production use.
+3. What the Microservice Does
+
+The microservice performs the following steps:
+
+Receives text input
+Accepts a string of text via an HTTP POST request.
+Detects coreference chains
+Uses a coreference resolution library to identify pronouns and other referring expressions in the text.
+Replaces pronouns with antecedents
+Only personal and possessive pronouns are replaced with the appropriate entity mention.
+Returns resolved text
+Outputs a new text string where pronouns have been replaced with their corresponding references.
+
+Example:
+
+Input	Output
+"Tom ate an apple. He ate it yesterday."	"Tom ate an apple. Tom ate an apple yesterday."
+4. Benefits for Our Use Case
+Simplifies text processing
+Downstream components (like NLP pipelines, summarizers, or analytics modules) can process text without ambiguity from pronouns.
+Maintains project compatibility
+The main codebase remains on Python 3.14, avoiding library incompatibilities.
+Minimal changes to main code
+The main application interacts with the microservice using a simple API, requiring no modifications to existing data structures.
+Reusability
+The microservice can be reused in other projects, microservices, or APIs that need coreference resolution.
+5. Summary
+
+Using a microservice for coreference resolution is the optimal solution for this project because:
+
+It isolates NLP dependencies in a compatible Python environment.
+It allows Python 3.14 to remain the main project environment.
+It provides a clean, maintainable, and scalable approach to pronoun resolution.
+It directly supports the specific requirement of replacing pronouns in input text with their antecedents, enhancing clarity and downstream processing.
+
+
+---------------------------------
+
+How to run the microservice:
+
+1. Create a conda virtual environment (or any other kind of virtual env)
+conda create -n coref-env python=3.10
+
+2.Activate the environment
+conda activate coref-env
+
+3. Packages
+pip install fastapi uvicorn fastcoref spacy
+
+4. in coref_service adjust the spacy Model 
+
+5. 
+uvicorn coref_service:app --host 127.0.0.1 --port 8000
+
+6. Try an API request using test_api.py
