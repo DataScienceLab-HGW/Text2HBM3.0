@@ -4,7 +4,7 @@ from fastcoref import FCoref
 import spacy
 
 # Load models once (important for performance)
-MODEL_PATH_ON_SYSTEM = "/home/teodor/anaconda3/envs/causal_rels_annotation/lib/python3.9/site-packages/en_core_web_sm/en_core_web_sm-3.8.0"
+MODEL_PATH_ON_SYSTEM = "/home/username/anaconda3/envs/causal_rels_annotation/lib/python3.9/site-packages/en_core_web_sm/en_core_web_sm-3.8.0"
 nlp = spacy.load(MODEL_PATH_ON_SYSTEM)
 coref_model = FCoref(device="cpu")
 
