@@ -91,7 +91,3 @@ Run the following command at any time to see the available arguments:
 ```bash
 python3 main.py --help
 ```
-
-## Future Work
-
-Extending Text2HBM from procedural-constraint to state-based models is described in [Docs/FUTURE_WORK_STATE_BASED.md](Docs/FUTURE_WORK_STATE_BASED.md).
